@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Praticando</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+    </head>    
+    <body>
+
+        <header>
+            <span style="font-weight: bold; font-size: 2.5rem;">MySite</span>
+            <p><strong>Praticando</strong></p>
+        </header>
+
+        <main>
+  
+            <section>
+                <h1>Bem-vindo ao kpop!</h1>
+                <p>Este é um site é multifandom!</p>
+            </section>
+             
+            <section>
+                <h2>vamos começar!</h2>
+                <p>Qual é seu grupo favorito?</p>
+                <form id="pergunta1">
+                    <input type="checkbox" value="Ta bom Luiz" name="resposta1" id="s">
+                    <label for="s">BTS</label><br>
+                    <input type="checkbox" value="Ta bom Pedro" name="resposta1" id="n">
+                    <label for="n">Stray Kids</label><br>
+                    <input type="checkbox" value="Não Pedro" name="resposta1" id="t">
+                    <label for="t">EXO</label><br>
+                    <input type="checkbox" value="Ta bom Luiz" name="resposta1" id="s">
+                    <label for="t">Astro</label><br>
+                    <input type="checkbox" value="Ta bom Luiz" name="resposta1" id="s">
+                     <label for="s">Blackpink</label><br>
+                    <input type="checkbox" value="Ta bom Luiz" name="resposta1" id="s">
+                     <label for="s">Tiwice</label><br>
+                    <input type="checkbox" value="Ta bom Luiz" name="resposta1" id="s">
+                     <label for="s">Le sserafim</label><br>
+                     <input type="checkbox" value="Ta bom Luiz" name="resposta1" id="s">
+                     <label for="t">Aespa</label><br>
+                </form>
+            </section>
+
+            <section>
+                <h2>Pergunta</h2>
+                <p>Qual foi seu primeiro grupo de kpop?</p>
+                <form id="pergunta2">
+                    <input type="text" name="ptxt" id="pergunta-texto">
+                </form>
+            </section>
+            
+            <section>
+                <h2>Teste Básico pra ver se tá esperto</h2>
+                <p>O que significa utt?</p>
+                <form id="pergunta3">
+                    <input type="radio" value="seu idol favorito" name="linguagem1" id="html">
+                    <label for="html">seu idol favorito </label><br>
+                    <input type="radio" value="seu segundo idol favorito" name="linguagem" id="css">
+                    <label for="css">seu segundo idol favorito</label><br>
+                    <input type="radio" value="o idol que não gosto" name="linguagem" id="js">
+                    <label for="js">o idol que não gosto</label><br>
+                    <input type="radio" value="apenas um idol" name="linguagem" id="python">
+                    <label for="python">apenas um idol</label><br>
+                </form>
+            </section>
+
+            <section>
+                <h2>Qual é melhor album de kpop?</h2>
+                <form id="pergunta4">
+                    <select name="melhor" id="melhor-select">
+                        <option value="f(x): Pink Tape">f(x): Pink Tape</option>
+                        <option value="BTS: Young Forever">BTS: Young Forever</option>
+                        <option value="Red Velvet: Perfect Velvet">Red Velvet: Perfect Velvet</option>
+                        <option value="RM: Right Place, Wrong Person">RM: Right Place, Wrong Person</option>
+                    </select>
+                </form>
+            </section>
+
+            <section>
+                <details>
+                    <summary>Todo conhecimento é pouco...</summary>
+                    <p>Aqui estão algumas informações adicionais que você pode querer saber.</p>
+                    <nav>
+                        <ol>
+                            <a href="https://youtu.be/Fhy-5CtVkiM?si=f2K3rx9P_Z6MXBL3">HTML</a> 
+                            <a href="https://youtu.be/Z7mnxUI4u00?si=5TLKfVH-B4vH-Zhy">JavaScript</a> 
+                            <a href="https://youtu.be/AB35iSr1YyA?si=xEKuglgCmNtRhCh3">CSS</a> 
+                            <a href="https://youtu.be/3J1xBL7zJXg?si=s1OuNFS_tZma4K3P">Python</a> 
+                        </ol>
+                    </nav>
+                </details>
+            </section>
+
+            <!-- Botão e resultado -->
+            <section style="text-align:center; margin-top: 20px;">
+                <button id="verificar-btn">Verificar Respostas</button>
+                <p id="resultado" style="font-weight:bold; margin-top:10px;"></p>
+                <div id="detalhes" style="margin-top:10px; text-align:left; display:inline-block;"></div>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Site para praticar CSS</p>
+        </footer>
+
+        <script>
+            document.getElementById('verificar-btn').addEventListener('click', function() {
+                let acertos = 0;
+                let feedback = [];
+
+                // Pergunta 1
+                const resposta1 = document.querySelector('input[name="resposta1"]:checked');
+                if (resposta1 && resposta1.value === "BTS", "Stray Kids", "EXO", "Astro", "Blackpink", "Tiwice", " Le sserafim", "Aespa") {
+                    acertos++;
+                    feedback.push("✅ Pergunta 1: Correta!");
+                } else {
+                    feedback.push("❌ Pergunta 1: Errada. A resposta correta é 'Ta bom Luiz'.");
+                }
+
+                // Pergunta 2
+                const resposta2 = document.getElementById('pergunta-texto').value.trim().toLowerCase();
+                if (resposta2 === "dacuebão", "dacuebao", "Dacuebão", "DACUEBAO") {
+                    acertos++;
+                    feedback.push("✅ Pergunta 2: Correta!");
+                } else {
+                    feedback.push("❌ Pergunta 2: Errada. A resposta correta é 'Dacuebão'.");
+                }
+
+                // Pergunta 3
+                const linguagens = Array.from(document.querySelectorAll('input[name="linguagem1"]:checked')).map(i => i.value);
+                if (linguagens.includes("seu idol favorito") && linguagens.length === 2) {
+                    acertos++;
+                    feedback.push("✅ Pergunta 3: Correta!");
+                } else {
+                    feedback.push("❌ Pergunta 3: Errada. As corretas são 'JavaScript' e 'Python'.");
+                }
+
+                // Pergunta 4
+                const resposta4 = document.getElementById('melhor-select').value;
+                if (resposta4 === "f(x) Pink Tape") {
+                    acertos++;
+                    feedback.push("✅ Pergunta 4: Correta!");
+                } else {
+                    feedback.push("❌ Pergunta 4: Errada. A resposta correta é 'Messi'.");
+                }
+
+                // Exibir resultado geral
+                const resultado = document.getElementById('resultado');
+                const detalhes = document.getElementById('detalhes');
+
+                if (acertos === 4) {
+                    resultado.textContent = "🎉 Parabéns! Você acertou todas as perguntas!";
+                    resultado.style.color = "green";
+                } else {
+                    resultado.textContent = `Você acertou ${acertos} de 4 perguntas.`;
+                    resultado.style.color = "red";
+                }
+
+                // Mostrar o feedback detalhado
+                detalhes.innerHTML = feedback.join("<br>");
+            });
+        </script>
+
+    </body>
+</html>
